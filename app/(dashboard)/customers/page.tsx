@@ -105,7 +105,7 @@ export default function CustomersPage() {
   return (
     <div>
       <Header title="Customers" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
           <div className="flex gap-2 flex-1">
             <div className="relative flex-1 max-w-xs">
@@ -187,7 +187,7 @@ export default function CustomersPage() {
             <DialogTitle>{editing ? "Edit Customer" : "Add New Customer"}</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Parent Name *</Label>
                 <Input value={form.parentName} onChange={e => setForm(f => ({ ...f, parentName: e.target.value }))} required />
@@ -247,7 +247,7 @@ export default function CustomersPage() {
                 </Button>
               </div>
               {students.map((s, i) => (
-                <div key={i} className="grid grid-cols-3 gap-2">
+                <div key={i} className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <Input placeholder="Student name" value={s.name} onChange={e => setStudents(prev => prev.map((p, j) => j === i ? { ...p, name: e.target.value } : p))} />
                   <Input placeholder="Grade" value={s.grade} onChange={e => setStudents(prev => prev.map((p, j) => j === i ? { ...p, grade: e.target.value } : p))} />
                   <Select value={s.schoolId} onValueChange={v => setStudents(prev => prev.map((p, j) => j === i ? { ...p, schoolId: v } : p))}>

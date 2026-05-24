@@ -36,7 +36,7 @@ export default function ReportsPage() {
   return (
     <div>
       <Header title="Reports" />
-      <div className="p-6 space-y-6">
+      <div className="p-3 sm:p-6 space-y-6">
         <div className="flex items-center gap-4">
           <Label>Year:</Label>
           <Input type="number" value={year} onChange={e => setYear(parseInt(e.target.value))} className="w-24" />

@@ -79,7 +79,7 @@ export default function InvoicesPage() {
   return (
     <div>
       <Header title="Invoices" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 justify-between">
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
@@ -167,7 +167,7 @@ export default function InvoicesPage() {
                 <SelectContent>{customers.map(c => <SelectItem key={c.id} value={c.id}>{c.parentName}</SelectItem>)}</SelectContent>
               </Select>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Amount (ZMW) *</Label>
                 <Input type="number" value={form.amount} onChange={e => setForm(f => ({ ...f, amount: parseFloat(e.target.value) }))} required />
@@ -201,7 +201,7 @@ export default function InvoicesPage() {
           <DialogHeader><DialogTitle>Bulk Generate Invoices</DialogTitle></DialogHeader>
           <form onSubmit={handleBulk} className="space-y-4">
             <p className="text-sm text-muted-foreground">Generate invoices for all active customers for a specific month.</p>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Month</Label>
                 <Select value={bulkForm.month.toString()} onValueChange={v => setBulkForm(f => ({ ...f, month: parseInt(v) }))}>

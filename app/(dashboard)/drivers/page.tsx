@@ -66,7 +66,7 @@ export default function DriversPage() {
   return (
     <div>
       <Header title="Drivers" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex justify-end">
           <Button onClick={openAdd}><Plus className="w-4 h-4 mr-2" />Add Driver</Button>
         </div>
@@ -132,7 +132,7 @@ export default function DriversPage() {
         <DialogContent className="max-w-lg">
           <DialogHeader><DialogTitle>{editing ? "Edit Driver" : "Add Driver"}</DialogTitle></DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2 col-span-2">
                 <Label>Full Name *</Label>
                 <Input value={form.fullName} onChange={e => setForm(f => ({ ...f, fullName: e.target.value }))} required />

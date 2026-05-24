@@ -65,7 +65,7 @@ export default function VehiclesPage() {
   return (
     <div>
       <Header title="Vehicles" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Total Vehicles</p><p className="text-2xl font-bold">{vehicles.length}</p></CardContent></Card>
           <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Active</p><p className="text-2xl font-bold text-green-600">{vehicles.filter(v => v.isActive).length}</p></CardContent></Card>
@@ -128,7 +128,7 @@ export default function VehiclesPage() {
         <DialogContent>
           <DialogHeader><DialogTitle>{editing ? "Edit Vehicle" : "Add Vehicle"}</DialogTitle></DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Plate Number *</Label>
                 <Input value={form.plateNumber} onChange={e => setForm(f => ({ ...f, plateNumber: e.target.value }))} required placeholder="e.g. BAA 1234" />

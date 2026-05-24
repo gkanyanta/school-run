@@ -1,13 +1,30 @@
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import path from "path";
+import { Pool } from "pg";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { lookup } from "dns/promises";
 import bcrypt from "bcryptjs";
 
-const dbPath = path.join(process.cwd(), "prisma/dev.db");
-const adapter = new PrismaBetterSqlite3({ url: `file:${dbPath}` });
-const prisma = new PrismaClient({ adapter } as never);
+async function createPrisma() {
+  // WSL2 fails when Node.js tries IPv6 — resolve to IPv4 explicitly and pass SNI
+  const rawUrl = process.env.DATABASE_URL_UNPOOLED ?? process.env.DATABASE_URL!;
+  const parsed = new URL(rawUrl.replace(/^postgresql/, "http"));
+  const { address: ipv4 } = await lookup(parsed.hostname, { family: 4 });
+  const pool = new Pool({
+    host: ipv4,
+    port: Number(parsed.port) || 5432,
+    user: decodeURIComponent(parsed.username),
+    password: decodeURIComponent(parsed.password),
+    database: parsed.pathname.slice(1),
+    ssl: { rejectUnauthorized: false, servername: parsed.hostname },
+    connectionTimeoutMillis: 15000,
+  });
+  const adapter = new PrismaPg(pool);
+  return { prisma: new PrismaClient({ adapter } as never), pool };
+}
 
 async function main() {
+  const { prisma, pool } = await createPrisma();
   console.log("Seeding database...");
 
   // Admin user
@@ -213,4 +230,4 @@ async function main() {
   console.log("✓ Seed complete!");
 }
 
-main().catch(console.error).finally(() => prisma.$disconnect());
+main().catch(console.error);

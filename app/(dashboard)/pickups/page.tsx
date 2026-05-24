@@ -58,7 +58,7 @@ export default function PickupsPage() {
   return (
     <div>
       <Header title="Pickups & Attendance" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
           <div className="flex items-center gap-3">
             <Label>Date:</Label>
@@ -69,7 +69,7 @@ export default function PickupsPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[["Total", stats.total, ""], ["Picked Up", stats.picked, "text-blue-600"], ["Dropped Off", stats.dropped, "text-green-600"], ["Absent", stats.absent, "text-red-600"]].map(([label, val, color]) => (
             <Card key={label as string}><CardContent className="p-4 text-center"><p className="text-sm text-muted-foreground">{label}</p><p className={`text-2xl font-bold ${color}`}>{val}</p></CardContent></Card>
           ))}

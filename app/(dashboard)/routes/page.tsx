@@ -63,7 +63,7 @@ export default function RoutesPage() {
   return (
     <div>
       <Header title="Routes" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex justify-end">
           <Button onClick={openAdd}><Plus className="w-4 h-4 mr-2" />Add Route</Button>
         </div>
@@ -128,7 +128,7 @@ export default function RoutesPage() {
               <Label>Description</Label>
               <Textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={2} />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Driver</Label>
                 <Select value={form.driverId} onValueChange={v => setForm(f => ({ ...f, driverId: v }))}>

@@ -59,8 +59,8 @@ export default function PaymentsPage() {
   return (
     <div>
       <Header title="Payments" />
-      <div className="p-6 space-y-4">
-        <div className="grid grid-cols-3 gap-4">
+      <div className="p-3 sm:p-6 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Total Collected</p><p className="text-2xl font-bold text-green-600">{formatCurrency(total)}</p></CardContent></Card>
           <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Total Records</p><p className="text-2xl font-bold">{payments.length}</p></CardContent></Card>
           <Card><CardContent className="p-4">
@@ -141,7 +141,7 @@ export default function PaymentsPage() {
                 </Select>
               </div>
             )}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Amount (ZMW) *</Label>
                 <Input type="number" step="0.01" value={form.amount} onChange={e => setForm(f => ({ ...f, amount: parseFloat(e.target.value) }))} required />
@@ -151,7 +151,7 @@ export default function PaymentsPage() {
                 <Input type="date" value={form.paidAt} onChange={e => setForm(f => ({ ...f, paidAt: e.target.value }))} required />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Method *</Label>
                 <Select value={form.method} onValueChange={v => setForm(f => ({ ...f, method: v }))}>

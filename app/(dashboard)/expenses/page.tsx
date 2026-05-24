@@ -71,7 +71,7 @@ export default function ExpensesPage() {
   return (
     <div>
       <Header title="Expenses" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Month Total</p><p className="text-2xl font-bold text-red-600">{formatCurrency(total)}</p></CardContent></Card>
           {byCategory.slice(0, 3).map(c => (
@@ -144,7 +144,7 @@ export default function ExpensesPage() {
         <DialogContent>
           <DialogHeader><DialogTitle>{editing ? "Edit Expense" : "Add Expense"}</DialogTitle></DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Category *</Label>
                 <Select value={form.category} onValueChange={v => setForm(f => ({ ...f, category: v }))}>

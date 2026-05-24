@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
       ],
     },
     include: {
-      customer: { select: { parentName: true, phone: true }, include: { students: { select: { name: true, school: { select: { name: true } } } } } },
+      customer: { include: { students: { select: { name: true, school: { select: { name: true } } } } } },
       payments: true,
     },
     orderBy: { createdAt: "desc" },

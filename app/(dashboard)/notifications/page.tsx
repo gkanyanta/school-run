@@ -42,7 +42,7 @@ export default function NotificationsPage() {
   return (
     <div>
       <Header title="Notifications" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Bell className="w-5 h-5" />

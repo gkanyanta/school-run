@@ -72,7 +72,7 @@ export default function DashboardPage() {
   return (
     <div>
       <Header title="Dashboard" />
-      <div className="p-6 space-y-6">
+      <div className="p-3 sm:p-6 space-y-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard title="Total Customers" value={data.totalCustomers.toString()} subtitle={`${data.activeCustomers} active`} icon={Users} color="bg-blue-500" />
           <StatCard title="Monthly Collected" value={formatCurrency(data.monthlyCollected)} subtitle="This month" icon={DollarSign} color="bg-green-500" />

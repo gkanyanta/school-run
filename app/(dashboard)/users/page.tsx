@@ -53,7 +53,7 @@ export default function UsersPage() {
   return (
     <div>
       <Header title="Users & Access Control" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Shield className="w-4 h-4" />
@@ -62,7 +62,7 @@ export default function UsersPage() {
           <Button onClick={openAdd}><Plus className="w-4 h-4 mr-2" />Add User</Button>
         </div>
 
-        <div className="grid grid-cols-4 gap-4 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
           {ROLES.map(role => (
             <Card key={role}><CardContent className="p-4 text-center">
               <p className="text-sm text-muted-foreground">{role}</p>

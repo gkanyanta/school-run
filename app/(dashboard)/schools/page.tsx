@@ -48,7 +48,7 @@ export default function SchoolsPage() {
   return (
     <div>
       <Header title="Schools & Partnerships" />
-      <div className="p-6 space-y-4">
+      <div className="p-3 sm:p-6 space-y-4">
         <div className="flex justify-end">
           <Button onClick={openAdd}><Plus className="w-4 h-4 mr-2" />Add School</Button>
         </div>
@@ -107,7 +107,7 @@ export default function SchoolsPage() {
               <Label>School Name *</Label>
               <Input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Contact Person</Label>
                 <Input value={form.contactPerson} onChange={e => setForm(f => ({ ...f, contactPerson: e.target.value }))} />
